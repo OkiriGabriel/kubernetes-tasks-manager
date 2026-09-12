@@ -1,0 +1,28 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: task-manager
+resources:
+  - namespace/namespace.yaml
+  - database/postgres-secret.yaml
+  - database/postgres-pvc.yaml
+  - database/postgres-deployment.yaml
+  - database/postgres-service.yaml
+  - redis/redis-deployment.yaml
+  - redis/redis-service.yaml
+  - backend/backend-configmap.yaml
+  - backend/backend-deployment.yaml
+  - backend/backend-service.yaml
+  - backend/backend-hpa.yaml
+  - frontend/frontend-deployment.yaml
+  - frontend/frontend-service.yaml
+  - ingress/ingress.yaml
+  - monitoring/prometheus-rbac.yaml
+  - monitoring/prometheus-configmap.yaml
+  - monitoring/prometheus-deployment.yaml
+  - monitoring/prometheus-service.yaml
+  - monitoring/grafana-secret.yaml
+  - monitoring/grafana.yaml
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: task-manager
+    includeSelectors: false

@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+
+# OS and editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# Docker and build
+*.log
+
+# Kubernetes local overrides
+k8s/overlays/local/

@@ -1,0 +1,39 @@
+name: Bug report
+description: Something is broken in the app, images, or Kubernetes manifests
+labels: ["bug"]
+body:
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. make compose-up
+        2. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - Docker Compose
+        - Minikube
+        - Other Kubernetes cluster
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Logs or extra context
